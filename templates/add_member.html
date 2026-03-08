@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<div class="main">
+<h2>Add New Member</h2>
+
+<form action="/add_member" method="POST" enctype="multipart/form-data">
+<input type="text" name="name" placeholder="Member Name" required>
+<input type="number" name="age" placeholder="Age">
+<input type="text" name="phone" placeholder="Phone Number">
+
+<select name="gender">
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+
+</select>
+
+<select name="plan">
+<option value="Monthly">Monthly Plan</option>
+<option value="3 Months">3 Months Plan</option>
+<option value="6 Months">6 Months Plan</option>
+
+</select>
+
+<input type="date" name="date">
+<input type="file" name="photo">
+<button type="submit">Add Member</button>
+
+</form>
+
+</div>

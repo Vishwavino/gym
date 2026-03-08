@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<h2>Add Trainers</h2>
+
+<form action="/add_trainer" method="POST">
+<input type="text" name="name" placeholder="Trainer Name" required>
+<input type="text" name="specialty" placeholder="Specialty" required>
+<button type="submit">Add Trainer</button>
+
+</form>
+
+<table border="1">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Specialty</th>
+</tr>
+
+{% for t in trainers %}
+
+<tr>
+<td>{{t.id}}</td>
+<td>{{t.name}}</td>
+<td>{{t.specialty}}</td>
+</tr>
+
+{% endfor %}
+
+</table>

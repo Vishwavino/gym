@@ -1,0 +1,34 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="main">
+    <h2>Gym Members</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Phone</th>
+            <th>Gender</th>
+            <th>Plan</th>
+            <th>Join Date</th>
+            <th>Photo</th>
+        </tr>
+
+        {% for member in members %}
+        <tr>
+            <td>{{ member.id }}</td>
+            <td>{{ member.name }}</td>
+            <td>{{ member.age }}</td>
+            <td>{{ member.phone }}</td>
+            <td>{{ member.gender }}</td>
+            <td>{{ member.plan }}</td>
+            <td>{{ member.date }}</td>
+            <td>
+                <img src="{{ url_for('static', filename='uploads/' + member.photo) }}" width="60">
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+</div>
